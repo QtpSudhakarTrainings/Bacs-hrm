@@ -14,7 +14,7 @@ BeforeAll(async function () {
 
 Before(async function (this: HrmWorld) {
   // a fresh, logged-out context for every scenario, like a new incognito window
-  this.context = await browser.newContext({ baseURL: 'https://qtpsudhakar-stage-vibetestq-hrm.up.railway.app' });
+  this.context = await browser.newContext({ baseURL: process.env.HRM_BASE_URL || 'https://qtpsudhakar-stage-vibetestq-hrm.up.railway.app' });
   this.page = await this.context.newPage();
   this.loginPage = new LoginPage(this.page);
   this.dashboardPage = new DashboardPage(this.page);

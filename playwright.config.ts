@@ -19,7 +19,7 @@ export default defineConfig({
     ['allure-playwright', { resultsDir: 'allure-results', detail: true, suiteTitle: true }],   // Day 5
   ],
   use: {
-    baseURL: 'https://qtpsudhakar-stage-vibetestq-hrm.up.railway.app',
+    baseURL: process.env.HRM_BASE_URL || 'https://qtpsudhakar-stage-vibetestq-hrm.up.railway.app',   // CI sets HRM_BASE_URL
     screenshot: 'only-on-failure',
     video: 'retain-on-failure',
     trace: 'retain-on-failure',
