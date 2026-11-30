@@ -72,3 +72,23 @@ The report is written to `reports/cucumber-report.html`.
 | `test-data/`, `utils/` | Test data, data generator, HRM API helper | 4-5 |
 
 Tests create employees with unique names, so they can run again and again on the shared HRM app.
+
+## CI (GitHub Actions)
+
+`.github/workflows/playwright.yml` runs the Playwright tests and the Cucumber scenarios on every push, pull request, or by hand (Actions > Playwright Tests > Run workflow). Reports are saved as the `reports` artifact.
+It needs the HRM login as repository secrets, and can take the address as a variable:
+
+| Name | Kind | Value |
+|------|------|-------|
+| `HRM_USERNAME` | secret | the login your trainer gives you |
+| `HRM_PASSWORD` | secret | the password your trainer gives you |
+| `HRM_BASE_URL` | variable | optional, defaults to the training HRM app |
+
+```bash
+gh secret set HRM_USERNAME -R <your-account>/bacs-hrm      # prompts for the value, so it is not saved in your shell history
+gh secret set HRM_PASSWORD -R <your-account>/bacs-hrm
+gh variable set HRM_BASE_URL --body "https://qtpsudhakar-stage-vibetestq-hrm.up.railway.app" -R <your-account>/bacs-hrm
+gh workflow run "Playwright Tests" -R <your-account>/bacs-hrm
+```
+
+Never put the login in the workflow file or in Git.
